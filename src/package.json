@@ -1,0 +1,27 @@
+
+{
+  "name": "realtime-insight-toolkit",
+  "version": "1.0.0",
+  "description": "A toolkit for data validation, compensation analytics, and DNA pattern monitoring.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./parity": "./src/parity.js",
+    "./dna": "./src/dna.js"
+  },
+  "scripts": {
+    "start": "node examples/demo.js"
+  },
+  "keywords": [
+    "javascript",
+    "nodejs",
+    "data-validation",
+    "sql-analytics",
+    "bioinformatics",
+    "sliding-window",
+    "stream-processing"
+  ],
+  "author": "Mir Hamza Rahman",
+  "license": "MIT"
+}
