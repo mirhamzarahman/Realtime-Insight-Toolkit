@@ -1,0 +1,27 @@
+
+-- Department Compensation Analyzer
+-- Finds employees in the top three distinct
+-- salary levels within each department.
+
+SELECT
+    d.name AS Department,
+    ranked.name AS Employee,
+    ranked.salary AS Salary
+FROM (
+    SELECT
+        name,
+        salary,
+        departmentId,
+
+        DENSE_RANK() OVER (
+            PARTITION BY departmentId
+            ORDER BY salary DESC
+        ) AS salary_rank
+
+    FROM Employee
+) AS ranked
+
+INNER JOIN Department AS d
+    ON ranked.departmentId = d.id
+
+WHERE ranked.salary_rank <= 3;
